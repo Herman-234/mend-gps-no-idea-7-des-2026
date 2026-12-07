@@ -22,6 +22,14 @@ def main():
             path = os.path.join(d, "entry.txt")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(ENTRY)
+            # Read-back verification: the written file must hold the entry
+            # line exactly, byte for byte.
+            with open(path, "r", encoding="utf-8") as f:
+                written = f.read()
+            if written != ENTRY:
+                raise SystemExit(
+                    "read-back mismatch in %s: got %r" % (path, written)
+                )
             print("wrote %s (%d chars)" % (path, len(ENTRY)))
             return
         except OSError as e:
